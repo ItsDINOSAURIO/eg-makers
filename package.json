@@ -1,0 +1,14 @@
+{
+    "name": "eg-makers",
+    "private": true,
+    "packageManager": "pnpm@11.7.0",
+    "scripts": {
+        "dev": "turbo run dev",
+        "build": "turbo run build",
+        "lint": "turbo run lint",
+        "start": "pnpm --filter web start"
+    },
+    "devDependencies": {
+        "turbo": "latest"
+    }
+}
