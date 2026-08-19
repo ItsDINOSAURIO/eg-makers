@@ -1,6 +1,15 @@
-import { products } from "../../lib/store-data";
+import { listProducts } from "@eg-makers/database";
 
-export default function QuotePage() {
+type QuotePageProps = {
+  searchParams: Promise<{
+    enviado?: string;
+  }>;
+};
+
+export default async function QuotePage({ searchParams }: QuotePageProps) {
+  const products = listProducts();
+  const params = await searchParams;
+
   return (
     <main className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
       <section>
@@ -11,9 +20,9 @@ export default function QuotePage() {
           Cuéntanos qué quieres crear.
         </h1>
         <p className="mt-5 text-lg leading-8 text-stone-600">
-          Este formulario todavía no guarda información en una base de datos.
-          Deja lista la interfaz y la estructura visual para conectarlo después
-          a las tablas `quote_requests` y `quote_items`.
+          Este formulario guarda la solicitud en la base SQLite local. El
+          administrador puede verla desde el módulo de cotizaciones usando la
+          misma base de datos.
         </p>
         <div className="mt-8 rounded-[2rem] bg-stone-950 p-6 text-white">
           <p className="text-sm font-black uppercase tracking-[0.25em] text-stone-400">
@@ -25,7 +34,17 @@ export default function QuotePage() {
         </div>
       </section>
 
-      <form className="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-sm">
+      <form
+        action="/api/cotizaciones"
+        method="post"
+        className="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-sm"
+      >
+        {params.enviado ? (
+          <p className="mb-5 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-700">
+            Cotización registrada localmente. Ya puede revisarse desde el
+            administrador.
+          </p>
+        ) : null}
         <div className="grid gap-5 sm:grid-cols-2">
           <label className="grid gap-2 text-sm font-bold text-stone-700">
             Nombre
@@ -84,11 +103,11 @@ export default function QuotePage() {
           type="submit"
           className="mt-6 w-full rounded-full bg-stone-950 px-6 py-4 text-sm font-black text-white transition hover:bg-stone-700"
         >
-          Preparar solicitud
+          Registrar cotización local
         </button>
         <p className="mt-4 text-center text-xs font-medium text-stone-500">
-          Versión visual inicial: el envío real se conectará cuando exista la
-          base de datos.
+          SQLite es local: los datos se guardan en este equipo, no en un
+          proveedor externo.
         </p>
       </form>
     </main>

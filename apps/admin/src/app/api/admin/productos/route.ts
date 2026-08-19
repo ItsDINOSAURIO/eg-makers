@@ -7,6 +7,8 @@ import {
 } from "../../../../lib/admin/store";
 import { adminPageUrls } from "../../../../lib/admin/urls";
 
+export const runtime = "nodejs";
+
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ message: "No autorizado" }, { status: 401 });

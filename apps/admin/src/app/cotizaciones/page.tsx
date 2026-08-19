@@ -26,7 +26,7 @@ export default function QuotesPage() {
                     {quote.customerName}
                   </h2>
                   <p className="mt-1 text-sm font-semibold text-slate-500">
-                    Producto solicitado: {quote.requestedProduct}
+                    Producto solicitado: {quote.productName ?? "Idea personalizada"}
                   </p>
                 </div>
                 <span className="rounded-full bg-slate-100 px-4 py-2 text-sm font-black text-slate-700">
@@ -63,11 +63,20 @@ export default function QuotesPage() {
               />
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Producto solicitado
+              Correo electrónico
               <input
-                name="requestedProduct"
+                name="email"
+                type="email"
                 className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
-                placeholder="Maceta personalizada"
+                placeholder="correo@ejemplo.com"
+              />
+            </label>
+            <label className="grid gap-2 text-sm font-bold text-slate-700">
+              Teléfono
+              <input
+                name="phone"
+                className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
+                placeholder="Opcional"
               />
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">

@@ -2,9 +2,11 @@ import { AdminShell } from "../../components/admin-shell";
 import { formatAdminPrice } from "../../lib/admin/formatters";
 import { listAdminProducts } from "../../lib/admin/store";
 import { adminApiUrls } from "../../lib/admin/urls";
+import { listCategories } from "@eg-makers/database";
 
 export default function ProductsPage() {
   const adminProducts = listAdminProducts();
+  const categories = listCategories();
 
   return (
     <AdminShell
@@ -29,12 +31,12 @@ export default function ProductsPage() {
                     {product.name}
                   </p>
                   <p className="mt-1 text-sm text-slate-500">
-                    {product.category} · Producción de {product.leadTime}
+                    {product.categoryName} · Producción de {product.leadTime}
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 md:justify-end">
                   <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-black text-slate-700">
-                    {product.status}
+                    {product.isActive ? "Publicado" : "Borrador"}
                   </span>
                   <span className="font-black text-slate-950">
                     Desde {formatAdminPrice(product.priceFrom)}
@@ -69,13 +71,32 @@ export default function ProductsPage() {
             <label className="grid gap-2 text-sm font-bold text-slate-700">
               Categoría
               <select
-                name="category"
+                name="categorySlug"
                 className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
               >
-                <option>Macetas</option>
-                <option>Figuras de acción</option>
-                <option>Llaveros musicales</option>
+                {categories.map((category) => (
+                  <option key={category.slug} value={category.slug}>
+                    {category.name}
+                  </option>
+                ))}
               </select>
+            </label>
+            <label className="grid gap-2 text-sm font-bold text-slate-700">
+              Frase breve
+              <input
+                name="tagline"
+                className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
+                placeholder="Ejemplo: Pieza única hecha a medida"
+              />
+            </label>
+            <label className="grid gap-2 text-sm font-bold text-slate-700">
+              Descripción
+              <textarea
+                name="description"
+                rows={4}
+                className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
+                placeholder="Describe el producto para la tienda."
+              />
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">
               Precio inicial

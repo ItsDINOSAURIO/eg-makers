@@ -1,4 +1,7 @@
-import type { RegisterProductInput, RegisterQuoteInput } from "./types";
+import type {
+  CreateProductInput,
+  CreateQuoteInput,
+} from "@eg-makers/database";
 
 function readRequiredText(formData: FormData, fieldName: string) {
   const value = String(formData.get(fieldName) ?? "").trim();
@@ -10,7 +13,7 @@ function readRequiredText(formData: FormData, fieldName: string) {
   return value;
 }
 
-export function parseProductFormData(formData: FormData): RegisterProductInput {
+export function parseProductFormData(formData: FormData): CreateProductInput {
   const priceFrom = Number(formData.get("priceFrom"));
 
   if (!Number.isFinite(priceFrom) || priceFrom < 0) {
@@ -18,17 +21,28 @@ export function parseProductFormData(formData: FormData): RegisterProductInput {
   }
 
   return {
+    categorySlug: readRequiredText(formData, "categorySlug"),
     name: readRequiredText(formData, "name"),
-    category: readRequiredText(formData, "category"),
-    priceFrom,
+    tagline: readRequiredText(formData, "tagline"),
+    description: readRequiredText(formData, "description"),
     leadTime: readRequiredText(formData, "leadTime"),
+    priceFrom,
   };
 }
 
-export function parseQuoteFormData(formData: FormData): RegisterQuoteInput {
+export function parseQuoteFormData(formData: FormData): CreateQuoteInput {
+  const productIdValue = String(formData.get("productId") ?? "").trim();
+  const productId = productIdValue ? Number(productIdValue) : undefined;
+
+  if (productId !== undefined && !Number.isFinite(productId)) {
+    throw new Error("El producto indicado no es válido.");
+  }
+
   return {
     customerName: readRequiredText(formData, "customerName"),
-    requestedProduct: readRequiredText(formData, "requestedProduct"),
+    email: readRequiredText(formData, "email"),
+    phone: String(formData.get("phone") ?? "").trim() || undefined,
+    productId,
     message: readRequiredText(formData, "message"),
   };
 }

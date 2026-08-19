@@ -8,7 +8,7 @@ export default function AdminHomePage() {
   const adminProducts = listAdminProducts();
   const adminQuotes = listAdminQuotes();
   const publishedProducts = adminProducts.filter(
-    (product) => product.status === "Publicado",
+    (product) => product.isActive === 1,
   );
   const pendingQuotes = adminQuotes.filter(
     (quote) => quote.status !== "Cotizada",
