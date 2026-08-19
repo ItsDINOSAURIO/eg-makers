@@ -1,7 +1,9 @@
 import { CategoryCard } from "../../components/category-card";
-import { categories } from "../../lib/store-data";
+import { countProductsByCategory, getCatalogData } from "../../lib/catalog";
 
 export default function ThemesPage() {
+  const { categories, products } = getCatalogData();
+
   return (
     <main className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
       <p className="text-sm font-black uppercase tracking-[0.25em] text-stone-500">
@@ -18,7 +20,11 @@ export default function ThemesPage() {
 
       <div className="mt-10 grid gap-5 md:grid-cols-3">
         {categories.map((category) => (
-          <CategoryCard key={category.id} category={category} />
+          <CategoryCard
+            key={category.id}
+            category={category}
+            productsCount={countProductsByCategory(products, category.slug)}
+          />
         ))}
       </div>
 

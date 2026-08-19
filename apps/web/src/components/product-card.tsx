@@ -1,24 +1,32 @@
+import type { DatabaseCategory, DatabaseProduct } from "@eg-makers/database";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import {
-  formatPrice,
-  getCategoryBySlug,
-  type Product,
-} from "../lib/store-data";
-
-// Tarjeta de producto reutilizable para catálogo e inicio.
-// Lee la categoría asociada al producto para pintar la paleta correspondiente.
 
 type ProductCardProps = {
-  product: Product;
+  product: DatabaseProduct;
+  category?: DatabaseCategory;
 };
 
-export function ProductCard({ product }: ProductCardProps) {
-  const category = getCategoryBySlug(product.categorySlug);
-  const theme = category?.theme;
-  const lowestPrice = Math.min(
-    ...product.variants.map((variant) => variant.priceFrom),
-  );
+export function formatPrice(price: number) {
+  return new Intl.NumberFormat("es-MX", {
+    style: "currency",
+    currency: "MXN",
+    maximumFractionDigits: 0,
+  }).format(price);
+}
+
+export function ProductCard({ product, category }: ProductCardProps) {
+  const theme = category
+    ? {
+        background: category.themeBackground,
+        foreground: category.themeForeground,
+        accent: category.themeAccent,
+      }
+    : {
+        background: "#f5f5f4",
+        foreground: "#1c1917",
+        accent: "#78716c",
+      };
 
   return (
     <article className="group overflow-hidden rounded-[2rem] border border-stone-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
@@ -26,14 +34,14 @@ export function ProductCard({ product }: ProductCardProps) {
         className="relative min-h-52 p-6"
         style={
           {
-            background: theme?.background,
-            color: theme?.foreground,
-            "--card-accent": theme?.accent,
+            background: theme.background,
+            color: theme.foreground,
+            "--card-accent": theme.accent,
           } as CSSProperties
         }
       >
         <div className="absolute right-5 top-5 rounded-full bg-white/70 px-3 py-1 text-xs font-black uppercase tracking-[0.2em]">
-          {category?.name}
+          {product.categoryName}
         </div>
         <div className="absolute bottom-6 left-6 h-20 w-20 rounded-[2rem] bg-[var(--card-accent)] opacity-85 transition group-hover:rotate-12 group-hover:scale-110" />
         <div className="absolute bottom-12 right-10 h-24 w-24 rounded-full border-2 border-current/20" />
@@ -50,7 +58,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <span className="text-sm font-semibold text-stone-500">
             Desde{" "}
             <strong className="text-base text-stone-950">
-              {formatPrice(lowestPrice)}
+              {formatPrice(product.priceFrom)}
             </strong>
           </span>
           <Link

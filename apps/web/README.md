@@ -63,7 +63,7 @@ o archivo de apoyo que no representa una página completa.
 
 Archivos actuales:
 
-- `store-data.ts`: datos temporales usados como respaldo visual del catálogo.
+- `catalog.ts`: lectura de categorías, productos y destacados desde SQLite local.
 
 ## Base De Datos Local
 
@@ -84,7 +84,10 @@ Ese archivo no debe subirse a GitHub porque contiene datos locales.
 ## Relación Con El Administrador
 
 La tienda pública no debe duplicar lógica del administrador. Ambas aplicaciones
-pueden leer y escribir sobre la misma base SQLite local durante aprendizaje.
+leen y escriben sobre la misma base SQLite local durante aprendizaje.
+
+Si el administrador registra un producto, ese producto queda guardado en SQLite y
+puede aparecer en el catálogo público de `apps/web`.
 
 Cuando se elija Supabase o Neon, la misma idea se mantendrá: tienda y
 administrador deberán usar una sola base de datos compartida.

@@ -1,17 +1,13 @@
+import type { DatabaseCategory } from "@eg-makers/database";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { getProductsByCategory, type Category } from "../lib/store-data";
-
-// Tarjeta de categoría reutilizable.
-// Muestra la paleta visual que después podrá configurarse desde el administrador.
 
 type CategoryCardProps = {
-  category: Category;
+  category: DatabaseCategory;
+  productsCount: number;
 };
 
-export function CategoryCard({ category }: CategoryCardProps) {
-  const productsCount = getProductsByCategory(category.slug).length;
-
+export function CategoryCard({ category, productsCount }: CategoryCardProps) {
   return (
     <Link
       href={`/catalogo#${category.slug}`}
@@ -21,10 +17,10 @@ export function CategoryCard({ category }: CategoryCardProps) {
         className="relative min-h-56 p-6"
         style={
           {
-            background: category.theme.background,
-            color: category.theme.foreground,
-            "--category-accent": category.theme.accent,
-            "--category-soft": category.theme.soft,
+            background: category.themeBackground,
+            color: category.themeForeground,
+            "--category-accent": category.themeAccent,
+            "--category-soft": category.themeSoft,
           } as CSSProperties
         }
       >

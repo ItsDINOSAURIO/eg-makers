@@ -1,9 +1,16 @@
 import Link from "next/link";
 import { CategoryCard } from "../components/category-card";
 import { ProductCard } from "../components/product-card";
-import { categories, featuredProducts, processSteps } from "../lib/store-data";
+import {
+  countProductsByCategory,
+  findCategoryBySlug,
+  getCatalogData,
+  processSteps,
+} from "../lib/catalog";
 
 export default function HomePage() {
+  const { categories, featuredProducts, products } = getCatalogData();
+
   return (
     <main>
       <section className="overflow-hidden bg-[radial-gradient(circle_at_top_left,#f5f5f4,transparent_32rem),linear-gradient(135deg,#fafaf9,#f1f5f9)]">
@@ -45,8 +52,8 @@ export default function HomePage() {
                   key={category.id}
                   className="rounded-[2rem] p-6 shadow-sm transition hover:scale-[1.02]"
                   style={{
-                    background: category.theme.background,
-                    color: category.theme.foreground,
+                    background: category.themeBackground,
+                    color: category.themeForeground,
                     transform: `translateX(${index % 2 === 0 ? "0" : "2rem"})`,
                   }}
                 >
@@ -82,7 +89,11 @@ export default function HomePage() {
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {categories.map((category) => (
-            <CategoryCard key={category.id} category={category} />
+            <CategoryCard
+              key={category.id}
+              category={category}
+              productsCount={countProductsByCategory(products, category.slug)}
+            />
           ))}
         </div>
       </section>
@@ -99,7 +110,11 @@ export default function HomePage() {
           </div>
           <div className="mt-8 grid gap-5 lg:grid-cols-3">
             {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                category={findCategoryBySlug(categories, product.categorySlug)}
+              />
             ))}
           </div>
         </div>

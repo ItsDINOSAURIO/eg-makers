@@ -3,9 +3,9 @@ import { createRequire } from "node:module";
 import path from "node:path";
 
 // Este paquete es la capa local de datos para aprendizaje.
-// Usa SQLite mediante `node:sqlite`, por eso no necesita Docker ni proveedor
-// externo. Cuando se elija Supabase o Neon, esta capa será el punto natural para
-// cambiar la conexión hacia PostgreSQL sin reescribir todas las páginas.
+// Usa SQLite mediante `better-sqlite3`, por eso no necesita Docker ni proveedor
+// externo. Cuando se elija Supabase o Neon, esta capa será el punto natural
+// para cambiar la conexión hacia PostgreSQL sin reescribir todas las páginas.
 
 export type DatabaseCategory = {
   id: number;

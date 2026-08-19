@@ -1,7 +1,13 @@
 import { ProductCard } from "../../components/product-card";
-import { categories, getProductsByCategory } from "../../lib/store-data";
+import {
+  findCategoryBySlug,
+  getCatalogData,
+  getProductsByCategory,
+} from "../../lib/catalog";
 
 export default function CatalogPage() {
+  const { categories, products } = getCatalogData();
+
   return (
     <main>
       <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
@@ -12,8 +18,8 @@ export default function CatalogPage() {
           Productos base para personalizar sin complicar el primer pedido.
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-stone-600">
-          El catálogo usa datos temporales tipados. Después, el administrador
-          podrá publicar, ocultar y ajustar estas piezas desde la base de datos.
+          El catálogo lee categorías y productos desde SQLite local. Los
+          productos registrados desde el administrador pueden aparecer aquí.
         </p>
       </section>
 
@@ -36,8 +42,8 @@ export default function CatalogPage() {
               <div
                 className="rounded-[2rem] p-8"
                 style={{
-                  background: category.theme.background,
-                  color: category.theme.foreground,
+                  background: category.themeBackground,
+                  color: category.themeForeground,
                 }}
               >
                 <p className="text-sm font-black uppercase tracking-[0.25em] opacity-70">
@@ -51,8 +57,12 @@ export default function CatalogPage() {
                 </p>
               </div>
               <div className="mt-6 grid gap-5 lg:grid-cols-3">
-                {getProductsByCategory(category.slug).map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                {getProductsByCategory(products, category.slug).map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    category={findCategoryBySlug(categories, product.categorySlug)}
+                  />
                 ))}
               </div>
             </section>
