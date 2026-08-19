@@ -1,10 +1,64 @@
+import { ProductCard } from "../../components/product-card";
+import { categories, getProductsByCategory } from "../../lib/store-data";
 
 export default function CatalogPage() {
-    return (
-        <main>
-            <h1>Catálogo</h1>
-            <p>
-            Bienvenido/a a nuestro catálogo. Aquí encontrarás una amplia variedad de diseños desde las macetas más minimalistas, hasta tus personajes favoritos.</p> 
-        </main>
-    );
+  return (
+    <main>
+      <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+        <p className="text-sm font-black uppercase tracking-[0.25em] text-stone-500">
+          Catálogo versión inicial
+        </p>
+        <h1 className="mt-3 max-w-4xl text-5xl font-black tracking-[-0.05em] text-stone-950">
+          Productos base para personalizar sin complicar el primer pedido.
+        </h1>
+        <p className="mt-5 max-w-2xl text-lg leading-8 text-stone-600">
+          El catálogo usa datos temporales tipados. Después, el administrador
+          podrá publicar, ocultar y ajustar estas piezas desde la base de datos.
+        </p>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-20 lg:px-8">
+        <div className="flex flex-wrap gap-3">
+          {categories.map((category) => (
+            <a
+              key={category.id}
+              href={`#${category.slug}`}
+              className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-black text-stone-700 transition hover:border-stone-950 hover:text-stone-950"
+            >
+              {category.name}
+            </a>
+          ))}
+        </div>
+
+        <div className="mt-10 space-y-16">
+          {categories.map((category) => (
+            <section key={category.id} id={category.slug} className="scroll-mt-28">
+              <div
+                className="rounded-[2rem] p-8"
+                style={{
+                  background: category.theme.background,
+                  color: category.theme.foreground,
+                }}
+              >
+                <p className="text-sm font-black uppercase tracking-[0.25em] opacity-70">
+                  Categoría
+                </p>
+                <h2 className="mt-3 text-4xl font-black tracking-tight">
+                  {category.name}
+                </h2>
+                <p className="mt-4 max-w-2xl leading-7">
+                  {category.description}
+                </p>
+              </div>
+              <div className="mt-6 grid gap-5 lg:grid-cols-3">
+                {getProductsByCategory(category.slug).map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
 }
