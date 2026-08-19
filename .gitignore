@@ -12,3 +12,6 @@ coverage/
 *.tsbuildinfo
 node_modules
 docs/
+data/*.sqlite
+data/*.sqlite3
+data/*.db

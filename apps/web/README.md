@@ -7,9 +7,8 @@ parte visible para clientes o visitantes. Su función inicial es presentar
 productos personalizados, explicar categorías, mostrar el proceso de cotización y
 dirigir a la persona interesada hacia el formulario de solicitud.
 
-En esta etapa todavía no existe conexión real con una base de datos. Los datos
-de productos y categorías son temporales y están escritos dentro del código para
-poder construir la interfaz primero.
+En esta etapa se puede usar una base SQLite local. SQLite permite guardar datos
+en un archivo dentro del equipo sin Docker y sin proveedor externo.
 
 ## Cómo Ejecutar La Tienda Pública
 
@@ -62,18 +61,33 @@ Componentes actuales:
 Esta carpeta contiene utilidades y datos temporales. Una utilidad es una función
 o archivo de apoyo que no representa una página completa.
 
-Archivo actual:
+Archivos actuales:
 
-- `store-data.ts`: tipos, productos, categorías y funciones de lectura temporal.
+- `store-data.ts`: datos temporales usados como respaldo visual del catálogo.
+
+## Base De Datos Local
+
+Antes de probar cotizaciones con el administrador, ejecutar:
+
+```bash
+pnpm db:init
+```
+
+Este comando crea el archivo:
+
+```text
+data/eg-makers.local.sqlite
+```
+
+Ese archivo no debe subirse a GitHub porque contiene datos locales.
 
 ## Relación Con El Administrador
 
-La tienda pública no debe duplicar lógica del administrador. En la etapa actual
-usa datos temporales propios para diseñar la experiencia. Más adelante, ambas
-aplicaciones deberán leer la misma base de datos.
+La tienda pública no debe duplicar lógica del administrador. Ambas aplicaciones
+pueden leer y escribir sobre la misma base SQLite local durante aprendizaje.
 
-La tienda pública deberá consumir productos, categorías y paletas configuradas
-desde el administrador cuando exista conexión real a base de datos.
+Cuando se elija Supabase o Neon, la misma idea se mantendrá: tienda y
+administrador deberán usar una sola base de datos compartida.
 
 ## Siguiente Etapa
 

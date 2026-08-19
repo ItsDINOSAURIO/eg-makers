@@ -6,6 +6,7 @@
         "dev": "turbo run dev",
         "dev:web": "pnpm --filter web dev",
         "dev:admin": "pnpm --filter admin dev",
+        "db:init": "pnpm --filter @eg-makers/database db:init",
         "build": "turbo run build",
         "lint": "turbo run lint",
         "start": "pnpm --filter web start",

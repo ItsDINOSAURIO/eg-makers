@@ -8,6 +8,9 @@ es la zona privada donde se podrán revisar cotizaciones y registrar productos.
 En esta etapa todavía no existe una base de datos conectada. Por esa razón, los
 datos visibles son temporales y están escritos en archivos de código.
 
+Ahora también existe una base SQLite local para probar el flujo entre tienda y
+administrador sin Docker y sin proveedor externo.
+
 ## Cómo Ejecutar El Administrador
 
 Desde la raíz del monorepositorio ejecutar:
@@ -34,6 +37,24 @@ Contraseña: admin123
 
 Esta solución solo sirve para aprendizaje y para avanzar el diseño inicial. No
 debe usarse en producción.
+
+## Base De Datos Local
+
+Antes de probar productos o cotizaciones, ejecutar:
+
+```bash
+pnpm db:init
+```
+
+Este comando crea el archivo:
+
+```text
+data/eg-makers.local.sqlite
+```
+
+La tienda pública y el administrador usan ese mismo archivo. Por ejemplo, si una
+persona registra una cotización desde `apps/web`, el administrador puede leerla
+desde `/cotizaciones`.
 
 ## Estructura De La Aplicación
 
@@ -88,7 +109,7 @@ Archivos actuales:
 
 - `auth.ts`: sesión temporal por cookie y validación hardcodeada.
 - `actions.ts`: acciones de inicio y cierre de sesión.
-- `store.ts`: datos temporales en memoria.
+- `store.ts`: lectura y escritura de datos usando SQLite local.
 - `forms.ts`: lectura básica de formularios.
 - `urls.ts`: direcciones internas centralizadas.
 - `formatters.ts`: formato visual de precios.
@@ -102,16 +123,15 @@ Muestra indicadores básicos para entender el estado del administrador.
 
 ### Productos
 
-Muestra productos temporales y un formulario para registrar nuevos productos en
-memoria. El registro todavía no es permanente porque falta la base de datos.
+Muestra productos desde SQLite local y un formulario para registrar nuevos
+productos en la misma base local.
 
 ### Cotizaciones
 
-Muestra solicitudes temporales de cotización y permite registrar una cotización
-manual en memoria. Más adelante estas solicitudes deberán venir desde el
-formulario público de la tienda.
+Muestra solicitudes de cotización guardadas en SQLite local. Más adelante estas
+solicitudes deberán seguir usando una base compartida, pero en PostgreSQL.
 
 ## Siguiente Etapa
 
-La siguiente etapa debe crear la base de datos, agregar datos semilla y
-reemplazar los datos temporales por consultas reales.
+La siguiente etapa debe decidir si la base final será Supabase o Neon, migrar el
+esquema a PostgreSQL y reemplazar SQLite local por la conexión de producción.

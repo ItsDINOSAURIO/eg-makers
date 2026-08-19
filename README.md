@@ -35,6 +35,7 @@ El objetivo del repositorio es avanzar de forma incremental siguiendo un roadmap
 - `pnpm dev`: inicia todas las aplicaciones que tengan modo de desarrollo.
 - `pnpm dev:web`: inicia únicamente la tienda pública.
 - `pnpm dev:admin`: inicia únicamente el administrador en el puerto `3001`.
+- `pnpm db:init`: crea la base SQLite local y agrega datos semilla.
 - `pnpm lint`: revisa el código con ESLint.
 - `pnpm build`: construye las aplicaciones del monorepositorio.
 
