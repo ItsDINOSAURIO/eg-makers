@@ -12,6 +12,7 @@ coverage/
 *.tsbuildinfo
 node_modules
 apps/*/next-env.d.ts
+apps/web/public/uploads/
 docs/
 data/*.sqlite
 data/*.sqlite3

@@ -1,18 +1,24 @@
-import { listProducts } from "@eg-makers/database";
+import { listCategories, listProducts } from "@eg-makers/database";
 import { QuoteRequestForm } from "../../components/quote-request-form";
 
 type QuotePageProps = {
   searchParams: Promise<{
     enviado?: string;
     error?: string;
+    producto?: string;
   }>;
 };
 
 export default async function QuotePage({ searchParams }: QuotePageProps) {
+  const categories = listCategories();
   const products = listProducts();
   const params = await searchParams;
   const hasSuccessMessage = params.enviado === "1";
   const hasRequiredFieldsError = params.error === "campos-obligatorios";
+  const selectedProductId = params.producto ? Number(params.producto) : undefined;
+  const selectedProduct = products.find(
+    (product) => product.id === selectedProductId,
+  );
 
   return (
     <main className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
@@ -39,9 +45,12 @@ export default async function QuotePage({ searchParams }: QuotePageProps) {
       </section>
 
       <QuoteRequestForm
+        categories={categories}
         hasRequiredFieldsError={hasRequiredFieldsError}
         hasSuccessMessage={hasSuccessMessage}
         products={products}
+        selectedProductId={selectedProduct?.id}
+        selectedProductType={selectedProduct?.categorySlug}
       />
     </main>
   );

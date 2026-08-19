@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Maceta personaje">
+  <rect width="900" height="600" fill="#fff7ed"/>
+  <circle cx="230" cy="140" r="130" fill="#fed7aa"/>
+  <circle cx="455" cy="240" r="150" fill="#fb923c"/>
+  <path d="M310 315h290l-36 155H346z" fill="#9a3412"/>
+  <rect x="285" y="300" width="340" height="46" rx="23" fill="#431407"/>
+  <circle cx="405" cy="225" r="18" fill="#431407"/>
+  <circle cx="505" cy="225" r="18" fill="#431407"/>
+  <path d="M420 280c28 24 58 24 86 0" stroke="#431407" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <path d="M455 75c-38 72-26 126 36 162 58-58 56-112-6-162z" fill="#16a34a"/>
+</svg>

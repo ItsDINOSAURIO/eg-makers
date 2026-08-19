@@ -1,7 +1,8 @@
 import { AdminShell } from "../../components/admin-shell";
 import { RequiredAdminForm } from "../../components/required-admin-form";
-import { listAdminQuotes } from "../../lib/admin/store";
+import { listAdminProducts, listAdminQuotes } from "../../lib/admin/store";
 import { adminApiUrls } from "../../lib/admin/urls";
+import { listCategories } from "@eg-makers/database";
 
 type QuotesPageProps = {
   searchParams?: Promise<{
@@ -12,6 +13,8 @@ type QuotesPageProps = {
 export default async function QuotesPage({ searchParams }: QuotesPageProps) {
   const params = await searchParams;
   const adminQuotes = listAdminQuotes();
+  const adminProducts = listAdminProducts();
+  const categories = listCategories();
   const hasRequiredFieldsError = params?.error === "campos-obligatorios";
 
   return (
@@ -35,13 +38,40 @@ export default async function QuotesPage({ searchParams }: QuotesPageProps) {
                     {quote.customerName}
                   </h2>
                   <p className="mt-1 text-sm font-semibold text-slate-500">
-                    Producto solicitado: {quote.productName ?? "Idea personalizada"}
+                    Tipo: {quote.productType || "Sin tipo"} · Producto:{" "}
+                    {quote.productName ?? "Idea personalizada"}
                   </p>
                 </div>
                 <span className="rounded-full bg-slate-100 px-4 py-2 text-sm font-black text-slate-700">
                   {quote.status}
                 </span>
               </div>
+              <dl className="mt-5 grid gap-3 rounded-2xl bg-slate-50 p-4 text-sm text-slate-600 md:grid-cols-2">
+                <div>
+                  <dt className="font-black text-slate-950">Cantidad</dt>
+                  <dd>{quote.quantity ?? "No indicada"}</dd>
+                </div>
+                <div>
+                  <dt className="font-black text-slate-950">Presupuesto</dt>
+                  <dd>{quote.budget ? `$${quote.budget}` : "No indicado"}</dd>
+                </div>
+                <div>
+                  <dt className="font-black text-slate-950">Entrega ideal</dt>
+                  <dd>{quote.deliveryDate ?? "No indicada"}</dd>
+                </div>
+                <div>
+                  <dt className="font-black text-slate-950">Medidas</dt>
+                  <dd>{quote.dimensions ?? "No indicadas"}</dd>
+                </div>
+                <div>
+                  <dt className="font-black text-slate-950">Colores</dt>
+                  <dd>{quote.colors ?? "No indicados"}</dd>
+                </div>
+                <div>
+                  <dt className="font-black text-slate-950">Referencia</dt>
+                  <dd>{quote.referenceUrl ?? "No indicada"}</dd>
+                </div>
+              </dl>
               <p className="mt-5 leading-7 text-slate-600">{quote.message}</p>
               <p className="mt-4 text-sm font-bold text-slate-400">
                 Creada el {quote.createdAt}
@@ -68,7 +98,9 @@ export default async function QuotesPage({ searchParams }: QuotesPageProps) {
             initialAlert={hasRequiredFieldsError}
           >
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Nombre del cliente <span className="text-red-600">*</span>
+              <span>
+                Nombre del cliente <span className="text-red-600">*</span>
+              </span>
               <input
                 data-required-field="true"
                 name="customerName"
@@ -83,7 +115,9 @@ export default async function QuotesPage({ searchParams }: QuotesPageProps) {
               </span>
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Correo electrónico <span className="text-red-600">*</span>
+              <span>
+                Correo electrónico <span className="text-red-600">*</span>
+              </span>
               <input
                 data-required-field="true"
                 name="email"
@@ -107,7 +141,103 @@ export default async function QuotesPage({ searchParams }: QuotesPageProps) {
               />
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Mensaje <span className="text-red-600">*</span>
+              <span>
+                Tipo de producto <span className="text-red-600">*</span>
+              </span>
+              <select
+                data-required-field="true"
+                name="productType"
+                className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
+                defaultValue=""
+              >
+                <option value="">Selecciona una categoría</option>
+                {categories.map((category) => (
+                  <option key={category.slug} value={category.slug}>
+                    {category.name}
+                  </option>
+                ))}
+              </select>
+              <span
+                className="hidden text-xs font-bold text-red-600"
+                data-required-message="productType"
+              >
+                Esta zona es obligatoria.
+              </span>
+            </label>
+            <label className="grid gap-2 text-sm font-bold text-slate-700">
+              Producto base
+              <select
+                name="productId"
+                className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
+                defaultValue=""
+              >
+                <option value="">Idea personalizada</option>
+                {adminProducts.map((product) => (
+                  <option key={product.id} value={product.id}>
+                    {product.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="grid gap-4 md:grid-cols-2">
+              <label className="grid gap-2 text-sm font-bold text-slate-700">
+                Cantidad
+                <input
+                  type="number"
+                  min="1"
+                  name="quantity"
+                  className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
+                  placeholder="Ejemplo: 2"
+                />
+              </label>
+              <label className="grid gap-2 text-sm font-bold text-slate-700">
+                Presupuesto aproximado
+                <input
+                  type="number"
+                  min="0"
+                  name="budget"
+                  className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
+                  placeholder="Ejemplo: 500"
+                />
+              </label>
+              <label className="grid gap-2 text-sm font-bold text-slate-700">
+                Fecha ideal de entrega
+                <input
+                  type="date"
+                  name="deliveryDate"
+                  className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
+                />
+              </label>
+              <label className="grid gap-2 text-sm font-bold text-slate-700">
+                Medidas o tamaño
+                <input
+                  name="dimensions"
+                  className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
+                  placeholder="Ejemplo: 12 cm de alto"
+                />
+              </label>
+              <label className="grid gap-2 text-sm font-bold text-slate-700">
+                Colores deseados
+                <input
+                  name="colors"
+                  className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
+                  placeholder="Ejemplo: verde, negro y dorado"
+                />
+              </label>
+              <label className="grid gap-2 text-sm font-bold text-slate-700">
+                Enlace de referencia
+                <input
+                  type="url"
+                  name="referenceUrl"
+                  className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
+                  placeholder="https://..."
+                />
+              </label>
+            </div>
+            <label className="grid gap-2 text-sm font-bold text-slate-700">
+              <span>
+                Mensaje <span className="text-red-600">*</span>
+              </span>
               <textarea
                 data-required-field="true"
                 name="message"

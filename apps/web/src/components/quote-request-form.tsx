@@ -1,13 +1,16 @@
 "use client";
 
-import type { DatabaseProduct } from "@eg-makers/database";
+import type { DatabaseCategory, DatabaseProduct } from "@eg-makers/database";
 import type { FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 
 type QuoteRequestFormProps = {
+  categories: DatabaseCategory[];
   hasRequiredFieldsError: boolean;
   hasSuccessMessage: boolean;
   products: DatabaseProduct[];
+  selectedProductId?: number;
+  selectedProductType?: string;
 };
 
 const invalidClasses = [
@@ -60,9 +63,12 @@ function getInvalidFields(
 }
 
 export function QuoteRequestForm({
+  categories,
   hasRequiredFieldsError,
   hasSuccessMessage,
   products,
+  selectedProductId,
+  selectedProductType,
 }: QuoteRequestFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const [showRequiredAlert, setShowRequiredAlert] = useState(
@@ -146,7 +152,9 @@ export function QuoteRequestForm({
         </p>
         <div className="grid gap-5 sm:grid-cols-2">
           <label className="grid gap-2 text-sm font-bold text-stone-700">
-            Nombre <span className="text-red-600">*</span>
+            <span>
+              Nombre <span className="text-red-600">*</span>
+            </span>
             <input
               data-required-field="true"
               name="customerName"
@@ -161,7 +169,9 @@ export function QuoteRequestForm({
             </span>
           </label>
           <label className="grid gap-2 text-sm font-bold text-stone-700">
-            Correo electrónico <span className="text-red-600">*</span>
+            <span>
+              Correo electrónico <span className="text-red-600">*</span>
+            </span>
             <input
               data-required-field="true"
               type="email"
@@ -185,11 +195,35 @@ export function QuoteRequestForm({
             />
           </label>
           <label className="grid gap-2 text-sm font-bold text-stone-700">
+            <span>
+              Tipo de producto <span className="text-red-600">*</span>
+            </span>
+            <select
+              data-required-field="true"
+              name="productType"
+              className="rounded-2xl border border-stone-200 px-4 py-3 outline-none transition focus:border-stone-950"
+              defaultValue={selectedProductType ?? ""}
+            >
+              <option value="">Selecciona una categoría</option>
+              {categories.map((category) => (
+                <option key={category.slug} value={category.slug}>
+                  {category.name}
+                </option>
+              ))}
+            </select>
+            <span
+              className="hidden text-xs font-bold text-red-600"
+              data-required-message="productType"
+            >
+              Esta zona es obligatoria.
+            </span>
+          </label>
+          <label className="grid gap-2 text-sm font-bold text-stone-700">
             Producto base
             <select
               name="productId"
               className="rounded-2xl border border-stone-200 px-4 py-3 outline-none transition focus:border-stone-950"
-              defaultValue=""
+              defaultValue={selectedProductId ?? ""}
             >
               <option value="">Idea personalizada</option>
               {products.map((product) => (
@@ -199,9 +233,64 @@ export function QuoteRequestForm({
               ))}
             </select>
           </label>
+          <label className="grid gap-2 text-sm font-bold text-stone-700">
+            Cantidad
+            <input
+              type="number"
+              min="1"
+              name="quantity"
+              className="rounded-2xl border border-stone-200 px-4 py-3 outline-none transition focus:border-stone-950"
+              placeholder="Ejemplo: 2"
+            />
+          </label>
+          <label className="grid gap-2 text-sm font-bold text-stone-700">
+            Presupuesto aproximado
+            <input
+              type="number"
+              min="0"
+              name="budget"
+              className="rounded-2xl border border-stone-200 px-4 py-3 outline-none transition focus:border-stone-950"
+              placeholder="Ejemplo: 500"
+            />
+          </label>
+          <label className="grid gap-2 text-sm font-bold text-stone-700">
+            Fecha ideal de entrega
+            <input
+              type="date"
+              name="deliveryDate"
+              className="rounded-2xl border border-stone-200 px-4 py-3 outline-none transition focus:border-stone-950"
+            />
+          </label>
+          <label className="grid gap-2 text-sm font-bold text-stone-700">
+            Medidas o tamaño
+            <input
+              name="dimensions"
+              className="rounded-2xl border border-stone-200 px-4 py-3 outline-none transition focus:border-stone-950"
+              placeholder="Ejemplo: 12 cm de alto"
+            />
+          </label>
+          <label className="grid gap-2 text-sm font-bold text-stone-700">
+            Colores deseados
+            <input
+              name="colors"
+              className="rounded-2xl border border-stone-200 px-4 py-3 outline-none transition focus:border-stone-950"
+              placeholder="Ejemplo: verde, negro y dorado"
+            />
+          </label>
+          <label className="grid gap-2 text-sm font-bold text-stone-700">
+            Enlace de referencia
+            <input
+              type="url"
+              name="referenceUrl"
+              className="rounded-2xl border border-stone-200 px-4 py-3 outline-none transition focus:border-stone-950"
+              placeholder="https://..."
+            />
+          </label>
         </div>
         <label className="mt-5 grid gap-2 text-sm font-bold text-stone-700">
-          Detalles <span className="text-red-600">*</span>
+          <span>
+            Detalles <span className="text-red-600">*</span>
+          </span>
           <textarea
             data-required-field="true"
             name="message"

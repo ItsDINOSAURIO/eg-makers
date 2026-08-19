@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Llavero musical personalizado">
+  <rect width="900" height="600" fill="#fff1f2"/>
+  <circle cx="450" cy="220" r="145" fill="#ffd7df"/>
+  <circle cx="450" cy="220" r="62" fill="#fff1f2"/>
+  <path d="M450 365v115" stroke="#3f1f2a" stroke-width="34" stroke-linecap="round"/>
+  <rect x="350" y="455" width="200" height="70" rx="35" fill="#e85d75"/>
+  <path d="M515 175v135c0 38-28 64-70 64-34 0-61-20-61-48 0-30 30-50 68-44 10 2 19 5 27 9V150z" fill="#3f1f2a"/>
+  <path d="M515 150c70 12 108 50 112 114" stroke="#e85d75" stroke-width="26" stroke-linecap="round" fill="none"/>
+</svg>

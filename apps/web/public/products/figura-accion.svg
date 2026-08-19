@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Figura de acción personalizada">
+  <rect width="900" height="600" fill="#eef2ff"/>
+  <circle cx="680" cy="130" r="155" fill="#dcd9ff"/>
+  <rect x="340" y="130" width="220" height="300" rx="70" fill="#6d5dfc"/>
+  <circle cx="450" cy="105" r="72" fill="#20213f"/>
+  <path d="M340 245 210 350" stroke="#20213f" stroke-width="42" stroke-linecap="round"/>
+  <path d="M560 245 690 350" stroke="#20213f" stroke-width="42" stroke-linecap="round"/>
+  <path d="M398 410 350 505" stroke="#20213f" stroke-width="44" stroke-linecap="round"/>
+  <path d="M502 410 550 505" stroke="#20213f" stroke-width="44" stroke-linecap="round"/>
+  <path d="M405 100h90" stroke="#eef2ff" stroke-width="16" stroke-linecap="round"/>
+</svg>

@@ -52,6 +52,8 @@ database.exec(`
     description text not null default '',
     lead_time text not null default '',
     price_from real not null default 0,
+    image_url text,
+    image_alt text,
     is_featured integer not null default 0,
     is_active integer not null default 1,
     created_at text not null default current_timestamp
@@ -62,7 +64,14 @@ database.exec(`
     customer_name text not null,
     email text not null,
     phone text,
+    product_type text not null default '',
     product_id integer references products(id),
+    quantity integer,
+    budget real,
+    delivery_date text,
+    dimensions text,
+    colors text,
+    reference_url text,
     message text not null,
     status text not null default 'Nueva',
     created_at text not null default current_timestamp
@@ -75,6 +84,25 @@ database.exec(`
     created_at text not null default current_timestamp
   );
 `);
+
+function ensureColumn(tableName, columnName, columnDefinition) {
+  const columns = database.prepare(`PRAGMA table_info(${tableName})`).all();
+  const columnExists = columns.some((column) => column.name === columnName);
+
+  if (!columnExists) {
+    database.exec(`alter table ${tableName} add column ${columnName} ${columnDefinition};`);
+  }
+}
+
+ensureColumn("products", "image_url", "text");
+ensureColumn("products", "image_alt", "text");
+ensureColumn("quote_requests", "product_type", "text not null default ''");
+ensureColumn("quote_requests", "quantity", "integer");
+ensureColumn("quote_requests", "budget", "real");
+ensureColumn("quote_requests", "delivery_date", "text");
+ensureColumn("quote_requests", "dimensions", "text");
+ensureColumn("quote_requests", "colors", "text");
+ensureColumn("quote_requests", "reference_url", "text");
 
 const categories = [
   [
@@ -145,6 +173,8 @@ const products = [
     "Maceta personalizada para escritorio, repisa o regalo con color y tamaño a elegir.",
     "4 a 7 días",
     129,
+    "/products/maceta-minimal.svg",
+    "Maceta minimal geométrica con fondo cálido.",
     1,
   ],
   [
@@ -155,6 +185,8 @@ const products = [
     "Diseño temático para plantas pequeñas, ideal para fandoms, oficinas y detalles únicos.",
     "5 a 9 días",
     199,
+    "/products/maceta-personaje.svg",
+    "Maceta personalizada inspirada en personaje.",
     1,
   ],
   [
@@ -165,6 +197,8 @@ const products = [
     "Figura decorativa por encargo con postura, temática y colores definidos junto al cliente.",
     "8 a 14 días",
     349,
+    "/products/figura-accion.svg",
+    "Figura de acción personalizada en vitrina.",
     1,
   ],
   [
@@ -175,6 +209,8 @@ const products = [
     "Llavero inspirado en artista, canción, álbum o fecha especial con empaque opcional.",
     "3 a 6 días",
     89,
+    "/products/llavero-musical.svg",
+    "Llavero musical personalizado con forma decorativa.",
     0,
   ],
 ];
@@ -189,9 +225,11 @@ const insertProduct = database.prepare(`
     description,
     lead_time,
     price_from,
+    image_url,
+    image_alt,
     is_featured
   )
-  values (?, ?, ?, ?, ?, ?, ?, ?)
+  values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   on conflict(slug) do update set
     category_id = excluded.category_id,
     name = excluded.name,
@@ -199,6 +237,8 @@ const insertProduct = database.prepare(`
     description = excluded.description,
     lead_time = excluded.lead_time,
     price_from = excluded.price_from,
+    image_url = excluded.image_url,
+    image_alt = excluded.image_alt,
     is_featured = excluded.is_featured,
     is_active = 1
 `);

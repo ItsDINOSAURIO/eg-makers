@@ -31,6 +31,8 @@ export type DatabaseProduct = {
   description: string;
   leadTime: string;
   priceFrom: number;
+  imageUrl: string | null;
+  imageAlt: string | null;
   isFeatured: number;
   isActive: number;
 };
@@ -40,8 +42,15 @@ export type DatabaseQuote = {
   customerName: string;
   email: string;
   phone: string | null;
+  productType: string;
   productId: number | null;
   productName: string | null;
+  quantity: number | null;
+  budget: number | null;
+  deliveryDate: string | null;
+  dimensions: string | null;
+  colors: string | null;
+  referenceUrl: string | null;
   message: string;
   status: string;
   createdAt: string;
@@ -51,7 +60,14 @@ export type CreateQuoteInput = {
   customerName: string;
   email: string;
   phone?: string;
+  productType: string;
   productId?: number;
+  quantity?: number;
+  budget?: number;
+  deliveryDate?: string;
+  dimensions?: string;
+  colors?: string;
+  referenceUrl?: string;
   message: string;
 };
 
@@ -62,6 +78,8 @@ export type CreateProductInput = {
   description: string;
   leadTime: string;
   priceFrom: number;
+  imageUrl?: string;
+  imageAlt?: string;
 };
 
 type StatementResult = {
@@ -131,6 +149,8 @@ function ensureSchema(database: DatabaseConnection) {
       description text not null default '',
       lead_time text not null default '',
       price_from real not null default 0,
+      image_url text,
+      image_alt text,
       is_featured integer not null default 0,
       is_active integer not null default 1,
       created_at text not null default current_timestamp
@@ -141,7 +161,14 @@ function ensureSchema(database: DatabaseConnection) {
       customer_name text not null,
       email text not null,
       phone text,
+      product_type text not null default '',
       product_id integer references products(id),
+      quantity integer,
+      budget real,
+      delivery_date text,
+      dimensions text,
+      colors text,
+      reference_url text,
       message text not null,
       status text not null default 'Nueva',
       created_at text not null default current_timestamp
@@ -154,6 +181,32 @@ function ensureSchema(database: DatabaseConnection) {
       created_at text not null default current_timestamp
     );
   `);
+
+  ensureColumn(database, "products", "image_url", "text");
+  ensureColumn(database, "products", "image_alt", "text");
+  ensureColumn(database, "quote_requests", "product_type", "text not null default ''");
+  ensureColumn(database, "quote_requests", "quantity", "integer");
+  ensureColumn(database, "quote_requests", "budget", "real");
+  ensureColumn(database, "quote_requests", "delivery_date", "text");
+  ensureColumn(database, "quote_requests", "dimensions", "text");
+  ensureColumn(database, "quote_requests", "colors", "text");
+  ensureColumn(database, "quote_requests", "reference_url", "text");
+}
+
+function ensureColumn(
+  database: DatabaseConnection,
+  tableName: string,
+  columnName: string,
+  columnDefinition: string,
+) {
+  const columns = database
+    .prepare(`PRAGMA table_info(${tableName})`)
+    .all() as Record<string, unknown>[];
+  const columnExists = columns.some((column) => column.name === columnName);
+
+  if (!columnExists) {
+    database.exec(`alter table ${tableName} add column ${columnName} ${columnDefinition};`);
+  }
 }
 
 function openDatabase() {
@@ -201,6 +254,8 @@ function mapProduct(row: Record<string, unknown>): DatabaseProduct {
     description: String(row.description),
     leadTime: String(row.lead_time),
     priceFrom: Number(row.price_from),
+    imageUrl: row.image_url === null ? null : String(row.image_url),
+    imageAlt: row.image_alt === null ? null : String(row.image_alt),
     isFeatured: Number(row.is_featured),
     isActive: Number(row.is_active),
   };
@@ -212,8 +267,15 @@ function mapQuote(row: Record<string, unknown>): DatabaseQuote {
     customerName: String(row.customer_name),
     email: String(row.email),
     phone: row.phone === null ? null : String(row.phone),
+    productType: String(row.product_type),
     productId: row.product_id === null ? null : Number(row.product_id),
     productName: row.product_name === null ? null : String(row.product_name),
+    quantity: row.quantity === null ? null : Number(row.quantity),
+    budget: row.budget === null ? null : Number(row.budget),
+    deliveryDate: row.delivery_date === null ? null : String(row.delivery_date),
+    dimensions: row.dimensions === null ? null : String(row.dimensions),
+    colors: row.colors === null ? null : String(row.colors),
+    referenceUrl: row.reference_url === null ? null : String(row.reference_url),
     message: String(row.message),
     status: String(row.status),
     createdAt: String(row.created_at),
@@ -293,15 +355,29 @@ export function createQuote(input: CreateQuoteInput) {
           customer_name,
           email,
           phone,
+          product_type,
           product_id,
+          quantity,
+          budget,
+          delivery_date,
+          dimensions,
+          colors,
+          reference_url,
           message
-        ) values (?, ?, ?, ?, ?)`,
+        ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
       .run(
         readRequiredText(input.customerName, "customerName"),
         readRequiredText(input.email, "email"),
         input.phone?.trim() || null,
+        readRequiredText(input.productType, "productType"),
         input.productId || null,
+        input.quantity || null,
+        input.budget || null,
+        input.deliveryDate?.trim() || null,
+        input.dimensions?.trim() || null,
+        input.colors?.trim() || null,
+        input.referenceUrl?.trim() || null,
         readRequiredText(input.message, "message"),
       );
 
@@ -340,8 +416,10 @@ export function createProduct(input: CreateProductInput) {
           tagline,
           description,
           lead_time,
-          price_from
-        ) values (?, ?, ?, ?, ?, ?, ?)`,
+          price_from,
+          image_url,
+          image_alt
+        ) values (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
       .run(
         category.id,
@@ -351,6 +429,8 @@ export function createProduct(input: CreateProductInput) {
         readRequiredText(input.description, "description"),
         readRequiredText(input.leadTime, "leadTime"),
         input.priceFrom,
+        input.imageUrl?.trim() || null,
+        input.imageAlt?.trim() || null,
       );
 
     return Number(result.lastInsertRowid);

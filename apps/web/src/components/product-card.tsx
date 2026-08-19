@@ -40,11 +40,25 @@ export function ProductCard({ product, category }: ProductCardProps) {
           } as CSSProperties
         }
       >
-        <div className="absolute right-5 top-5 rounded-full bg-white/70 px-3 py-1 text-xs font-black uppercase tracking-[0.2em]">
+        <div className="absolute right-5 top-5 z-10 rounded-full bg-white/70 px-3 py-1 text-xs font-black uppercase tracking-[0.2em]">
           {product.categoryName}
         </div>
-        <div className="absolute bottom-6 left-6 h-20 w-20 rounded-[2rem] bg-[var(--card-accent)] opacity-85 transition group-hover:rotate-12 group-hover:scale-110" />
-        <div className="absolute bottom-12 right-10 h-24 w-24 rounded-full border-2 border-current/20" />
+        {product.imageUrl ? (
+          <>
+            <div
+              aria-label={product.imageAlt ?? product.name}
+              className="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105"
+              role="img"
+              style={{ backgroundImage: `url(${product.imageUrl})` }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent" />
+          </>
+        ) : (
+          <>
+            <div className="absolute bottom-6 left-6 h-20 w-20 rounded-[2rem] bg-[var(--card-accent)] opacity-85 transition group-hover:rotate-12 group-hover:scale-110" />
+            <div className="absolute bottom-12 right-10 h-24 w-24 rounded-full border-2 border-current/20" />
+          </>
+        )}
       </div>
       <div className="p-6">
         <p className="text-sm font-bold text-stone-500">{product.tagline}</p>

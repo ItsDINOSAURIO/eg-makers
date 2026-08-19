@@ -33,8 +33,16 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             {adminProducts.map((product) => (
               <article
                 key={product.id}
-                className="grid gap-4 px-6 py-5 md:grid-cols-[1fr_auto]"
+                className="grid gap-4 px-6 py-5 md:grid-cols-[auto_1fr_auto]"
               >
+                <div
+                  className="h-16 w-16 rounded-2xl bg-slate-100 bg-cover bg-center"
+                  style={
+                    product.imageUrl
+                      ? { backgroundImage: `url(${product.imageUrl})` }
+                      : undefined
+                  }
+                />
                 <div>
                   <p className="text-lg font-black text-slate-950">
                     {product.name}
@@ -74,7 +82,9 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             initialAlert={hasRequiredFieldsError}
           >
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Nombre del producto <span className="text-red-600">*</span>
+              <span>
+                Nombre del producto <span className="text-red-600">*</span>
+              </span>
               <input
                 data-required-field="true"
                 name="name"
@@ -89,7 +99,10 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               </span>
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Categoría <span className="text-red-600">*</span>
+              <span>
+                Tipo de producto / categoría{" "}
+                <span className="text-red-600">*</span>
+              </span>
               <select
                 data-required-field="true"
                 name="categorySlug"
@@ -109,7 +122,9 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               </span>
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Frase breve <span className="text-red-600">*</span>
+              <span>
+                Frase breve <span className="text-red-600">*</span>
+              </span>
               <input
                 data-required-field="true"
                 name="tagline"
@@ -124,7 +139,9 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               </span>
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Descripción <span className="text-red-600">*</span>
+              <span>
+                Descripción <span className="text-red-600">*</span>
+              </span>
               <textarea
                 data-required-field="true"
                 name="description"
@@ -140,7 +157,9 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               </span>
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Precio inicial <span className="text-red-600">*</span>
+              <span>
+                Precio inicial <span className="text-red-600">*</span>
+              </span>
               <input
                 data-required-field="true"
                 type="number"
@@ -157,7 +176,9 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               </span>
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Tiempo de producción <span className="text-red-600">*</span>
+              <span>
+                Tiempo de producción <span className="text-red-600">*</span>
+              </span>
               <input
                 data-required-field="true"
                 name="leadTime"
@@ -170,6 +191,37 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               >
                 Esta zona es obligatoria.
               </span>
+            </label>
+            <label className="grid gap-2 text-sm font-bold text-slate-700">
+              Link de imagen principal
+              <input
+                type="url"
+                name="imageUrl"
+                className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
+                placeholder="https://... o /products/imagen.svg"
+              />
+            </label>
+            <label className="grid gap-2 text-sm font-bold text-slate-700">
+              Archivo de imagen desde el equipo
+              <input
+                type="file"
+                name="imageFile"
+                accept=".svg,.png,.jpg,.jpeg,.webp,.gif,image/svg+xml,image/png,image/jpeg,image/webp,image/gif"
+                className="rounded-2xl border border-dashed border-slate-300 px-4 py-3 text-sm outline-none transition file:mr-4 file:rounded-full file:border-0 file:bg-slate-950 file:px-4 file:py-2 file:text-sm file:font-black file:text-white focus:border-slate-950"
+              />
+              <span className="text-xs leading-5 text-slate-500">
+                Formatos permitidos: SVG, PNG, JPG, JPEG, WEBP y GIF. Si se
+                sube archivo y también se escribe un link, el archivo tendrá
+                prioridad.
+              </span>
+            </label>
+            <label className="grid gap-2 text-sm font-bold text-slate-700">
+              Descripción de la imagen
+              <input
+                name="imageAlt"
+                className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
+                placeholder="Ejemplo: Maceta geométrica color verde"
+              />
             </label>
             <button className="rounded-full bg-slate-950 px-5 py-3 text-sm font-black text-white transition hover:bg-slate-700">
               Registrar producto temporal
