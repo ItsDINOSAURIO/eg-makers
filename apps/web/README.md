@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tienda Pública De EG Makers
 
-## Getting Started
+## Propósito
 
-First, run the development server:
+Esta aplicación contiene la tienda pública de EG Makers. La tienda pública es la
+parte visible para clientes o visitantes. Su función inicial es presentar
+productos personalizados, explicar categorías, mostrar el proceso de cotización y
+dirigir a la persona interesada hacia el formulario de solicitud.
+
+En esta etapa todavía no existe conexión real con una base de datos. Los datos
+de productos y categorías son temporales y están escritos dentro del código para
+poder construir la interfaz primero.
+
+## Cómo Ejecutar La Tienda Pública
+
+Desde la raíz del monorepositorio ejecutar:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm dev:web
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+La tienda pública usa el puerto `3000`. Después de iniciar el servidor, abrir:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Estructura De La Aplicación
 
-## Learn More
+Esta aplicación sigue la estructura normal de Next.js. No debe crear un
+framework interno propio. La organización debe mantenerse simple y fácil de
+entender.
 
-To learn more about Next.js, take a look at the following resources:
+### Carpeta `src/app`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Esta carpeta contiene las rutas de la tienda pública. En Next.js, cada carpeta
+dentro de `src/app` puede representar una dirección visible en el navegador.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Rutas actuales:
 
-## Deploy on Vercel
+- `/`: página de inicio.
+- `/catalogo`: catálogo de productos.
+- `/tematicas`: explicación de categorías y estilos visuales.
+- `/cotiza`: formulario visual de cotización.
+- `/contactanos`: información de contacto.
+- `/nosotros`: explicación del proyecto.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Carpeta `src/components`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Esta carpeta contiene componentes visuales reutilizables. Un componente visual es
+una pieza de interfaz que puede usarse en más de una página.
+
+Componentes actuales:
+
+- `site-header.tsx`: encabezado principal.
+- `site-footer.tsx`: pie de página.
+- `category-card.tsx`: tarjeta para una categoría.
+- `product-card.tsx`: tarjeta para un producto.
+
+### Carpeta `src/lib`
+
+Esta carpeta contiene utilidades y datos temporales. Una utilidad es una función
+o archivo de apoyo que no representa una página completa.
+
+Archivo actual:
+
+- `store-data.ts`: tipos, productos, categorías y funciones de lectura temporal.
+
+## Relación Con El Administrador
+
+La tienda pública no debe duplicar lógica del administrador. En la etapa actual
+usa datos temporales propios para diseñar la experiencia. Más adelante, ambas
+aplicaciones deberán leer la misma base de datos.
+
+La tienda pública deberá consumir productos, categorías y paletas configuradas
+desde el administrador cuando exista conexión real a base de datos.
+
+## Siguiente Etapa
+
+La siguiente etapa de esta aplicación será reemplazar los datos temporales por
+consultas a la base de datos y conectar el formulario de cotización con una ruta
+de backend o con el administrador.
