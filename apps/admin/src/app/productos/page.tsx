@@ -1,12 +1,21 @@
 import { AdminShell } from "../../components/admin-shell";
+import { RequiredAdminForm } from "../../components/required-admin-form";
 import { formatAdminPrice } from "../../lib/admin/formatters";
 import { listAdminProducts } from "../../lib/admin/store";
 import { adminApiUrls } from "../../lib/admin/urls";
 import { listCategories } from "@eg-makers/database";
 
-export default function ProductsPage() {
+type ProductsPageProps = {
+  searchParams?: Promise<{
+    error?: string;
+  }>;
+};
+
+export default async function ProductsPage({ searchParams }: ProductsPageProps) {
+  const params = await searchParams;
   const adminProducts = listAdminProducts();
   const categories = listCategories();
+  const hasRequiredFieldsError = params?.error === "campos-obligatorios";
 
   return (
     <AdminShell
@@ -52,25 +61,37 @@ export default function ProductsPage() {
             Agregar producto
           </h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            El formulario registra datos en memoria por ahora. El guardado real
-            se implementará después con base de datos y datos semilla.
+            El formulario registra productos en la base local SQLite. Esos
+            productos también se muestran en la tienda pública.
           </p>
-          <form
+          <p className="mt-4 text-xs font-bold text-slate-500">
+            Los campos marcados con <span className="text-red-600">*</span> son
+            obligatorios.
+          </p>
+          <RequiredAdminForm
             action={adminApiUrls.products}
-            method="post"
             className="mt-6 grid gap-4"
+            initialAlert={hasRequiredFieldsError}
           >
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Nombre del producto
+              Nombre del producto <span className="text-red-600">*</span>
               <input
+                data-required-field="true"
                 name="name"
                 className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
                 placeholder="Ejemplo: Figura personalizada"
               />
+              <span
+                className="hidden text-xs font-bold text-red-600"
+                data-required-message="name"
+              >
+                Esta zona es obligatoria.
+              </span>
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Categoría
+              Categoría <span className="text-red-600">*</span>
               <select
+                data-required-field="true"
                 name="categorySlug"
                 className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
               >
@@ -80,46 +101,80 @@ export default function ProductsPage() {
                   </option>
                 ))}
               </select>
+              <span
+                className="hidden text-xs font-bold text-red-600"
+                data-required-message="categorySlug"
+              >
+                Esta zona es obligatoria.
+              </span>
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Frase breve
+              Frase breve <span className="text-red-600">*</span>
               <input
+                data-required-field="true"
                 name="tagline"
                 className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
                 placeholder="Ejemplo: Pieza única hecha a medida"
               />
+              <span
+                className="hidden text-xs font-bold text-red-600"
+                data-required-message="tagline"
+              >
+                Esta zona es obligatoria.
+              </span>
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Descripción
+              Descripción <span className="text-red-600">*</span>
               <textarea
+                data-required-field="true"
                 name="description"
                 rows={4}
                 className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
                 placeholder="Describe el producto para la tienda."
               />
+              <span
+                className="hidden text-xs font-bold text-red-600"
+                data-required-message="description"
+              >
+                Esta zona es obligatoria.
+              </span>
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Precio inicial
+              Precio inicial <span className="text-red-600">*</span>
               <input
+                data-required-field="true"
                 type="number"
                 min="0"
                 name="priceFrom"
                 className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
                 placeholder="199"
               />
+              <span
+                className="hidden text-xs font-bold text-red-600"
+                data-required-message="priceFrom"
+              >
+                Esta zona es obligatoria.
+              </span>
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Tiempo de producción
+              Tiempo de producción <span className="text-red-600">*</span>
               <input
+                data-required-field="true"
                 name="leadTime"
                 className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
                 placeholder="4 a 7 días"
               />
+              <span
+                className="hidden text-xs font-bold text-red-600"
+                data-required-message="leadTime"
+              >
+                Esta zona es obligatoria.
+              </span>
             </label>
             <button className="rounded-full bg-slate-950 px-5 py-3 text-sm font-black text-white transition hover:bg-slate-700">
               Registrar producto temporal
             </button>
-          </form>
+          </RequiredAdminForm>
         </section>
       </div>
     </AdminShell>

@@ -22,9 +22,15 @@ export async function POST(request: Request) {
     return NextResponse.redirect(new URL(adminPageUrls.login, request.url));
   }
 
-  const formData = await request.formData();
-  const input = parseProductFormData(formData);
-  registerAdminProduct(input);
+  try {
+    const formData = await request.formData();
+    const input = parseProductFormData(formData);
+    registerAdminProduct(input);
+  } catch {
+    return NextResponse.redirect(
+      new URL(`${adminPageUrls.products}?error=campos-obligatorios`, request.url),
+    );
+  }
 
   return NextResponse.redirect(new URL(adminPageUrls.products, request.url));
 }

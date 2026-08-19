@@ -1,9 +1,18 @@
 import { AdminShell } from "../../components/admin-shell";
+import { RequiredAdminForm } from "../../components/required-admin-form";
 import { listAdminQuotes } from "../../lib/admin/store";
 import { adminApiUrls } from "../../lib/admin/urls";
 
-export default function QuotesPage() {
+type QuotesPageProps = {
+  searchParams?: Promise<{
+    error?: string;
+  }>;
+};
+
+export default async function QuotesPage({ searchParams }: QuotesPageProps) {
+  const params = await searchParams;
   const adminQuotes = listAdminQuotes();
+  const hasRequiredFieldsError = params?.error === "campos-obligatorios";
 
   return (
     <AdminShell
@@ -47,29 +56,47 @@ export default function QuotesPage() {
           </h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">
             Este formulario usa una ruta interna de backend de Next.js. La
-            información queda en memoria mientras se crea la base de datos.
+            información se guarda en la base local SQLite del proyecto.
           </p>
-          <form
+          <p className="mt-4 text-xs font-bold text-slate-500">
+            Los campos marcados con <span className="text-red-600">*</span> son
+            obligatorios.
+          </p>
+          <RequiredAdminForm
             action={adminApiUrls.quotes}
-            method="post"
             className="mt-6 grid gap-4"
+            initialAlert={hasRequiredFieldsError}
           >
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Nombre del cliente
+              Nombre del cliente <span className="text-red-600">*</span>
               <input
+                data-required-field="true"
                 name="customerName"
                 className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
                 placeholder="Cliente de ejemplo"
               />
+              <span
+                className="hidden text-xs font-bold text-red-600"
+                data-required-message="customerName"
+              >
+                Esta zona es obligatoria.
+              </span>
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Correo electrónico
+              Correo electrónico <span className="text-red-600">*</span>
               <input
+                data-required-field="true"
                 name="email"
                 type="email"
                 className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
                 placeholder="correo@ejemplo.com"
               />
+              <span
+                className="hidden text-xs font-bold text-red-600"
+                data-required-message="email"
+              >
+                Esta zona es obligatoria.
+              </span>
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">
               Teléfono
@@ -80,18 +107,25 @@ export default function QuotesPage() {
               />
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-700">
-              Mensaje
+              Mensaje <span className="text-red-600">*</span>
               <textarea
+                data-required-field="true"
                 name="message"
                 rows={5}
                 className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-950"
                 placeholder="Describe la solicitud del cliente."
               />
+              <span
+                className="hidden text-xs font-bold text-red-600"
+                data-required-message="message"
+              >
+                Esta zona es obligatoria.
+              </span>
             </label>
             <button className="rounded-full bg-slate-950 px-5 py-3 text-sm font-black text-white transition hover:bg-slate-700">
               Registrar cotización temporal
             </button>
-          </form>
+          </RequiredAdminForm>
         </section>
       </div>
     </AdminShell>
