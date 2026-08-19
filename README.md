@@ -27,6 +27,7 @@ El objetivo del repositorio es avanzar de forma incremental siguiendo un roadmap
 - Usar `src/components` para componentes visuales reutilizables.
 - Usar `src/lib` para funciones de apoyo, tipos, datos temporales y utilidades.
 - Mantener la misma estructura base en `apps/web` y `apps/admin` para evitar inconsistencias.
+- No versionar archivos generados por herramientas, por ejemplo `next-env.d.ts`, `.next/`, `dist/` o archivos de base de datos local.
 - Escribir documentación explícita y sin asumir conocimiento previo.
 - Evitar abreviaciones innecesarias en archivos Markdown.
 

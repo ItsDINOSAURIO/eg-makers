@@ -1,14 +1,18 @@
 import { listProducts } from "@eg-makers/database";
+import { QuoteRequestForm } from "../../components/quote-request-form";
 
 type QuotePageProps = {
   searchParams: Promise<{
     enviado?: string;
+    error?: string;
   }>;
 };
 
 export default async function QuotePage({ searchParams }: QuotePageProps) {
   const products = listProducts();
   const params = await searchParams;
+  const hasSuccessMessage = params.enviado === "1";
+  const hasRequiredFieldsError = params.error === "campos-obligatorios";
 
   return (
     <main className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
@@ -34,82 +38,11 @@ export default async function QuotePage({ searchParams }: QuotePageProps) {
         </div>
       </section>
 
-      <form
-        action="/api/cotizaciones"
-        method="post"
-        className="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-sm"
-      >
-        {params.enviado ? (
-          <p className="mb-5 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-700">
-            Cotización registrada localmente. Ya puede revisarse desde el
-            administrador.
-          </p>
-        ) : null}
-        <div className="grid gap-5 sm:grid-cols-2">
-          <label className="grid gap-2 text-sm font-bold text-stone-700">
-            Nombre
-            <input
-              required
-              name="customerName"
-              className="rounded-2xl border border-stone-200 px-4 py-3 outline-none transition focus:border-stone-950"
-              placeholder="Tu nombre"
-            />
-          </label>
-          <label className="grid gap-2 text-sm font-bold text-stone-700">
-            Correo electrónico
-            <input
-              required
-              type="email"
-              name="email"
-              className="rounded-2xl border border-stone-200 px-4 py-3 outline-none transition focus:border-stone-950"
-              placeholder="correo@ejemplo.com"
-            />
-          </label>
-          <label className="grid gap-2 text-sm font-bold text-stone-700">
-            Teléfono
-            <input
-              name="phone"
-              className="rounded-2xl border border-stone-200 px-4 py-3 outline-none transition focus:border-stone-950"
-              placeholder="Opcional"
-            />
-          </label>
-          <label className="grid gap-2 text-sm font-bold text-stone-700">
-            Producto base
-            <select
-              name="productId"
-              className="rounded-2xl border border-stone-200 px-4 py-3 outline-none transition focus:border-stone-950"
-              defaultValue=""
-            >
-              <option value="">Idea personalizada</option>
-              {products.map((product) => (
-                <option key={product.id} value={product.id}>
-                  {product.name}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        <label className="mt-5 grid gap-2 text-sm font-bold text-stone-700">
-          Detalles
-          <textarea
-            required
-            name="message"
-            rows={7}
-            className="rounded-2xl border border-stone-200 px-4 py-3 outline-none transition focus:border-stone-950"
-            placeholder="Ejemplo: maceta de personaje, color verde, tamaño de escritorio, entrega para cumpleaños..."
-          />
-        </label>
-        <button
-          type="submit"
-          className="mt-6 w-full rounded-full bg-stone-950 px-6 py-4 text-sm font-black text-white transition hover:bg-stone-700"
-        >
-          Registrar cotización local
-        </button>
-        <p className="mt-4 text-center text-xs font-medium text-stone-500">
-          SQLite es local: los datos se guardan en este equipo, no en un
-          proveedor externo.
-        </p>
-      </form>
+      <QuoteRequestForm
+        hasRequiredFieldsError={hasRequiredFieldsError}
+        hasSuccessMessage={hasSuccessMessage}
+        products={products}
+      />
     </main>
   );
 }
